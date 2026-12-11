@@ -8,8 +8,6 @@ const {
   GatewayIntentBits,
   Partials,
   ActionRowBuilder,
-  ButtonBuilder,
-  ButtonStyle,
   ModalBuilder,
   TextInputBuilder,
   TextInputStyle,
@@ -17,12 +15,11 @@ const {
   MessageFlags,
 } = require("discord.js");
 
-const state                              = require("./state");
+const state                                        = require("./state");
 const { subClients, bannedBots,
-        createSubClient, startAllSubClients } = require("./bots");
-const { buildControlPanel,
-        buildResultMessage }             = require("./panel");
-const { intelligentBroadcast }          = require("./broadcast");
+        createSubClient, startAllSubClients }      = require("./bots");
+const { buildResultMessage }                       = require("./panel");
+const { intelligentBroadcast }                     = require("./broadcast");
 
 const mainToken = process.env.MAIN_TOKEN;
 const owners    = (process.env.OWNERS || "").split(",").map(s => s.trim()).filter(Boolean);
@@ -34,6 +31,12 @@ if (currentLang !== "ar" && currentLang !== "en") currentLang = "en";
 
 function t() {
   return require(`./lang/${currentLang}`);
+}
+
+function setLang(lang) {
+  currentLang = lang;
+  state.saveLang(lang);
+  delete require.cache[require.resolve(`./lang/${lang}`)];
 }
 
 if (!mainToken) {
@@ -62,6 +65,16 @@ function isOwner(userId) {
   return owners.includes(userId);
 }
 
+// ── load commands ──
+const commands = new Map();
+const commandsPath = path.join(__dirname, "commands");
+for (const file of fs.readdirSync(commandsPath).filter(f => f.endsWith(".js"))) {
+  const cmd = require(path.join(commandsPath, file));
+  commands.set(cmd.name, cmd);
+  if (cmd.aliases) cmd.aliases.forEach(a => commands.set(a, cmd));
+}
+
+// ── main client ──
 const mainClient = new Client({
   intents: [
     GatewayIntentBits.Guilds,
@@ -87,162 +100,20 @@ mainClient.on("messageCreate", async (message) => {
 
   const content = message.content.trim();
   const args    = content.split(/\s+/);
-  const command = args[0].toLowerCase();
+  const name    = args[0].toLowerCase().slice(PREFIX.length);
   const tr      = t();
 
-  if (command === `${PREFIX}bc`) {
-    const reply = await message.reply(tr.bcPrompt);
-    const timer = setTimeout(() => {
-      if (awaitingResponses.has(message.author.id)) {
-        awaitingResponses.delete(message.author.id);
-        reply.edit(tr.bcTimeout).catch(() => {});
-      }
-    }, 10000);
-    awaitingResponses.set(message.author.id, { type: "broadcast", mode: "all", timer, reply });
-    return;
-  }
-
-  if (command === `${PREFIX}obc`) {
-    const reply = await message.reply(tr.obcPrompt);
-    const timer = setTimeout(() => {
-      if (awaitingResponses.has(message.author.id)) {
-        awaitingResponses.delete(message.author.id);
-        reply.edit(tr.bcTimeout).catch(() => {});
-      }
-    }, 10000);
-    awaitingResponses.set(message.author.id, { type: "broadcast", mode: "online", timer, reply });
-    return;
-  }
-
-  if (command === `${PREFIX}lang`) {
-    const lang = args[1]?.toLowerCase();
-    if (lang !== "en" && lang !== "ar")
-      return message.reply(tr.langInvalid);
-    currentLang = lang;
-    state.saveLang(lang);
-    delete require.cache[require.resolve(`./lang/${lang}`)];
-    return message.reply(t().langChanged(lang));
-  }
-
-  if (command === `${PREFIX}help`) {
-    const cmds = tr.helpCommands(PREFIX);
-    const lines = cmds.map(c => `\`${c.cmd}\` — ${c.desc}`);
-    const footer = tr.helpFooter
-      .replace("{prefix}", PREFIX)
-      .replace("{lang}", currentLang);
-    return message.reply(tr.helpTitle + lines.join("\n") + footer);
-  }
-
-  if (command === `${PREFIX}set_name`) {
-    const newName = args.slice(1).join(" ").trim();
-    if (!newName) return message.reply(tr.setNameNoArg);
-    let count = 0;
-    for (const sub of subClients.values())
-      try { await sub.user.setUsername(newName); count++; } catch {}
-    return message.reply(tr.setNameDone(count));
-  }
-
-  if (command === `${PREFIX}set_avatar`) {
-    const url = args[1];
-    if (!url) return message.reply(tr.setAvatarNoArg);
-    let count = 0;
-    for (const sub of subClients.values())
-      try { await sub.user.setAvatar(url); count++; } catch {}
-    return message.reply(tr.setAvatarDone(count));
-  }
-
-  if (command === `${PREFIX}add_token`) {
-    await message.reply(tr.addTokenPrompt);
-    awaitingResponses.set(message.author.id, { type: "add_tokens" });
-    return;
-  }
-
-  if (command === `${PREFIX}remove_tokens`) {
-    state.tokensData.subtokens = [];
-    state.saveTokens();
-    for (const c of subClients.values()) try { c.destroy(); } catch {}
-    subClients.clear();
-    return message.reply(tr.removeTokensDone);
-  }
-
-  if (command === `${PREFIX}remove_bots`) {
-    if (!message.guild) return message.reply(tr.guildOnly);
-    let count = 0;
-    for (const c of subClients.values()) {
-      const g = c.guilds.cache.get(message.guild.id);
-      if (g) try { await g.leave(); count++; } catch {}
-    }
-    return message.reply(tr.removeBotsDone(count));
-  }
-
-  if (command === `${PREFIX}restart`) {
-    subClients.forEach(c => c.destroy());
-    subClients.clear();
-    startAllSubClients(tr);
-    return message.reply(tr.restartDone);
-  }
-
-  if (command === `${PREFIX}active`)
-    return message.reply(tr.activeBots(subClients.size));
-
-  if (command === `${PREFIX}oauth2`) {
-    const pairs = [{ id: mainClient.user.id }, ...Array.from(subClients.keys()).map(id => ({ id }))];
-    let batch = [];
-    for (let i = 0; i < pairs.length; i++) {
-      batch.push(`${i + 1} - <@${pairs[i].id}> - ${makeInviteLink(pairs[i].id)}`);
-      if (batch.length === 5 || i === pairs.length - 1) {
-        await message.channel.send(batch.join("\n"));
-        batch = [];
-      }
-    }
-    return;
-  }
-
-  if (command === `${PREFIX}listbots`) {
-    if (!message.guild || subClients.size === 0)
-      return message.reply(tr.noBotsInGuild);
-    let idx = 1;
-    for (const [id, sub] of subClients) {
-      const row = new ActionRowBuilder().addComponents(
-        new ButtonBuilder()
-          .setCustomId(`kick_bot_${id}`)
-          .setLabel(tr.listBotsKick(idx))
-          .setStyle(ButtonStyle.Danger)
-      );
-      await message.channel.send({
-        content: `${idx++}. [${makeInviteLink(id)}] - ${sub.guilds.cache.has(message.guild.id) ? tr.listBotsInside : tr.listBotsOutside}`,
-        components: [row],
-      });
-    }
-    return;
-  }
-
-  if (command === `${PREFIX}ban`) {
-    if (bannedBots.size === 0) return message.reply(tr.noBanned);
-    const lines = [tr.bannedList];
-    const bannedTokens = [];
-    bannedBots.forEach((info) => {
-      lines.push(tr.bannedEntry(info.tag, info.token));
-      bannedTokens.push(info.token);
+  if (args[0].toLowerCase().startsWith(PREFIX) && commands.has(name)) {
+    return commands.get(name).execute({
+      message, args, tr, content,
+      PREFIX, currentLang,
+      subClients, bannedBots,
+      state, mainClient,
+      awaitingResponses,
+      makeInviteLink,
+      startAllSubClients,
+      setLang,
     });
-    state.tokensData.subtokens = state.tokensData.subtokens.filter(tok => !bannedTokens.includes(tok));
-    state.saveTokens();
-    bannedBots.clear();
-    return message.reply(lines.join("\n"));
-  }
-
-  if (command === `${PREFIX}need`) {
-    if (!message.guild) return message.reply(tr.guildOnly);
-    const recommended = Math.ceil(message.guild.memberCount / 50);
-    return message.reply(tr.needResult(message.guild.memberCount, recommended));
-  }
-
-  if (command === `${PREFIX}panel` || command === `${PREFIX}embtest`) {
-    await message.reply({
-      components: [buildControlPanel(tr, subClients.size)],
-      flags: MessageFlags.IsComponentsV2,
-    });
-    return;
   }
 
   if (awaitingResponses.has(message.author.id)) {
@@ -271,8 +142,6 @@ mainClient.on("messageCreate", async (message) => {
       try { await message.delete(); } catch {}
       return message.channel.send(tr.addTokenDone(added));
     }
-
-    return;
   }
 });
 
