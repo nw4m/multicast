@@ -1,0 +1,46 @@
+{
+
+  "name": "discord-sub-bot-control",
+
+  "version": "5.3",
+
+  "description": "Main control bot for managing sub Discord bots (broadcast, rename, avatar, token add, and monitoring)",
+
+  "main": "index.js",
+
+  "scripts": {
+
+    "start": "node index.js"
+
+  },
+
+  "author": "wisky nw4m",
+
+  "license": "MIT",
+
+  "dependencies": {
+
+    "@discordjs/builders": "^1.7.0",
+
+    "@discordjs/rest": "^2.3.0",
+
+    "discord-api-types": "^0.37.83",
+
+    "discord.js": "^14.15.3",
+
+    "dotenv": "^18.0.10",
+
+    "install": "^0.13.0",
+
+    "npm": "^11.6.2"
+
+  },
+
+  "engines": {
+
+    "node": ">=16.9.0"
+
+  }
+
+}
+
