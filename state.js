@@ -1,3 +1,9 @@
+/**
+ * Copyright (c) 2026 wisky
+ * Code by nw4m 
+ * MIT License
+ *  github.com/nw4m/multicast
+ */
 const fs   = require("fs");
 const path = require("path");
 
@@ -57,3 +63,9 @@ module.exports = {
   saveSentTo,
   saveLang,
 };
+/**
+ * Copyright (c) 2026 wisky
+ * Code by nw4m 
+ * MIT License
+ *  github.com/nw4m/multicast
+ */

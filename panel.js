@@ -1,3 +1,9 @@
+/**
+ * Copyright (c) 2026 wisky
+ * Code by nw4m 
+ * MIT License
+ *  github.com/nw4m/multicast
+ */
 const {
   ActionRowBuilder,
   ContainerBuilder,
@@ -51,3 +57,9 @@ function buildResultMessage(text) {
 }
 
 module.exports = { buildControlPanel, buildResultMessage };
+/**
+ * Copyright (c) 2026 wisky
+ * Code by nw4m 
+ * MIT License
+ *  github.com/nw4m/multicast
+ */

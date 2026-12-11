@@ -1,3 +1,9 @@
+/**
+ * Copyright (c) 2026 wisky
+ * Code by nw4m 
+ * MIT License
+ *  github.com/nw4m/multicast
+ */
 module.exports = {
   name: "lang",
   async execute({ message, args, tr, setLang }) {
@@ -9,3 +15,9 @@ module.exports = {
     return message.reply(newTr.langChanged(lang));
   },
 };
+/**
+ * Copyright (c) 2026 wisky
+ * Code by nw4m 
+ * MIT License
+ *  github.com/nw4m/multicast
+ */

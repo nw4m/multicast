@@ -1,3 +1,9 @@
+/**
+ * Copyright (c) 2026 wisky
+ * Code by nw4m 
+ * MIT License
+ *  github.com/nw4m/multicast
+ */
 module.exports = {
   name: "ban",
   async execute({ message, tr, bannedBots, state }) {
@@ -14,3 +20,9 @@ module.exports = {
     return message.reply(lines.join("\n"));
   },
 };
+/**
+ * Copyright (c) 2026 wisky
+ * Code by nw4m 
+ * MIT License
+ *  github.com/nw4m/multicast
+ */

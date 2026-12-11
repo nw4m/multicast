@@ -1,3 +1,9 @@
+/**
+ * Copyright (c) 2026 wisky
+ * Code by nw4m 
+ * MIT License
+ *  github.com/nw4m/multicast
+ */
 const state = require("./state");
 
 const broadcastQueue = new Map();
@@ -134,3 +140,9 @@ async function intelligentBroadcast(workers, guild, text, mode, progressMsg, sen
 }
 
 module.exports = { intelligentBroadcast, replyOrEdit };
+/**
+ * Copyright (c) 2026 wisky
+ * Code by nw4m 
+ * MIT License
+ *  github.com/nw4m/multicast
+ */

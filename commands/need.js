@@ -1,3 +1,9 @@
+/**
+ * Copyright (c) 2026 wisky
+ * Code by nw4m 
+ * MIT License
+ *  github.com/nw4m/multicast
+ */
 module.exports = {
   name: "need",
   async execute({ message, tr }) {
@@ -6,3 +12,9 @@ module.exports = {
     return message.reply(tr.needResult(message.guild.memberCount, recommended));
   },
 };
+/**
+ * Copyright (c) 2026 wisky
+ * Code by nw4m 
+ * MIT License
+ *  github.com/nw4m/multicast
+ */

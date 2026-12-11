@@ -1,3 +1,9 @@
+/**
+ * Copyright (c) 2026 wisky
+ * Code by nw4m 
+ * MIT License
+ *  github.com/nw4m/multicast
+ */
 module.exports = {
   name: "obc",
   async execute({ message, tr, awaitingResponses }) {
@@ -11,3 +17,9 @@ module.exports = {
     awaitingResponses.set(message.author.id, { type: "broadcast", mode: "online", timer, reply });
   },
 };
+/**
+ * Copyright (c) 2026 wisky
+ * Code by nw4m 
+ * MIT License
+ *  github.com/nw4m/multicast
+ */

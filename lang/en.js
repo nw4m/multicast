@@ -1,17 +1,20 @@
+/**
+ * Copyright (c) 2026 wisky
+ * Code by nw4m 
+ * MIT License
+ *  github.com/nw4m/multicast
+ */
 module.exports = {
-  // startup
-  missingMainToken:   "MAIN_TOKEN is missing from .env — add it first.",
-  missingOwners:      "OWNERS is missing from .env — add it first.",
+  missingMainToken:   "MAIN_TOKEN is missing from .env , add it first.",
+  missingOwners:      "OWNERS is missing from .env , add it first.",
   tokensCreated:      "[INFO] tokens.json created automatically.",
   tokensBroken:       (msg) => `[ERROR] tokens.json is corrupted: ${msg}`,
   duplicatesRemoved:  (n)   => `[INFO] Removed ${n} duplicate token(s)`,
 
-  // bc / obc
-  bcPrompt:           "Write your message now (all members) — you have 10 seconds:",
-  obcPrompt:          "Write your message now (online only) — you have 10 seconds:",
-  bcTimeout:          "Broadcast cancelled — time ran out.",
+  bcPrompt:           "Write your message now (all members) , you have 10 seconds:",
+  obcPrompt:          "Write your message now (online only) , you have 10 seconds:",
+  bcTimeout:          "Broadcast cancelled , time ran out.",
 
-  // commands
   setNameNoArg:       "Write the new name.",
   setNameDone:        (n) => `Done, updated ${n} sub-bot(s).`,
   setAvatarNoArg:     "Provide an image URL.",
@@ -30,16 +33,14 @@ module.exports = {
   needResult:         (count, rec) => `This server has ${count} members. You need ~${rec} sub-bots to finish fast without getting banned.`,
   guildOnly:          "This command only works inside a server.",
 
-  // lang
   langChanged:        (l) => `Language changed to **${l}**.`,
   langInvalid:        "Invalid language. Use: `lang en` or `lang ar`.",
 
-  // broadcast progress
   fetchingMembers:    "Fetching member list...",
   noBotsAvailable:    "No bots are in this server.",
   noMembersFound:     "No members available to send to.",
   broadcastRunning:   "A broadcast is already running, wait for it to finish.",
-  broadcastStarted:   "Broadcast started — follow updates in chat.",
+  broadcastStarted:   "Broadcast started , follow updates in chat.",
   broadcastBegin:     "Starting broadcast...",
   broadcastProgress:  (pct, ok, fail, left, bots) =>
     `**Sending... ${pct}%**\n\nSuccess: **${ok}**\nFailed: **${fail}**\nRemaining: **${left}**\nActive bots: **${bots}**`,
@@ -47,7 +48,6 @@ module.exports = {
     `**Done!**\n\nSucceeded: **${ok}**\nFailed: **${fail}**\nSuccess rate: **${pct}%**`,
   broadcastError:     (msg) => `Broadcast error:\n\`${msg}\``,
 
-  // interactions
   botNotFound:        "Bot not found.",
   kickFailed:         "Failed to kick bot.",
   kickDone:           (id) => `Kicked bot <@${id}>.`,
@@ -63,13 +63,12 @@ module.exports = {
   presenceDone:       (n, s) => `Changed status of **${n}** bot(s) to **${s}**`,
   activityDone:       (n, a) => `Changed activity of **${n}** bot(s) to **Playing ${a}**`,
   mustBeInGuild:      "You must use this command inside a server.",
-  noBotsRunning:      "No bots are running — start them first.",
+  noBotsRunning:      "No bots are running , start them first.",
 
-  // panel UI
   panelTitle:         "## Slayer Control Panel\n**What do you want to do?**",
   panelStats:         (n) => `**Stats**\n> Active bots: **${n}**`,
   panelPlaceholder:   "Choose an action",
-  panelFooter:        "-# System v5.3 | Developed by wisky",
+  panelFooter:        "-# System v5.3 | Developed by [wisky](https://github.com/nw4m/multicast)",
   panelOptions: [
     { label: "Broadcast to all",     value: "send_all",    description: "Send a message to all members" },
     { label: "Broadcast online only", value: "send_online", description: "Send to online members only" },
@@ -81,7 +80,6 @@ module.exports = {
     { label: "Invite links",         value: "oauth_links", description: "Get bot invite links" },
   ],
 
-  // modal titles & labels
   modalEnterData:       "Enter Data",
   modalNamesTitle:      "Rename Bots",
   modalNamesLabel:      "New username",
@@ -93,13 +91,11 @@ module.exports = {
   modalActivityLabel:   "Activity (e.g. Minecraft)",
   modalGenericLabel:    "Enter text",
 
-  // listbots
   listBotsInside:   "inside",
   listBotsOutside:  "outside",
   listBotsKick:     (n) => `Kick ${n}`,
 
-  // help
-  helpTitle:  "**Slayer — Command List**\n",
+  helpTitle:  "**Slayer , Command List**\n",
   helpFooter: "\n-# Prefix: `{prefix}` | Language: `{lang}`",
   helpCommands: (prefix) => [
     { cmd: `${prefix}bc`,             desc: "Broadcast to all members" },
@@ -120,3 +116,9 @@ module.exports = {
     { cmd: `${prefix}help`,           desc: "Show this list" },
   ],
 };
+/**
+ * Copyright (c) 2026 wisky
+ * Code by nw4m 
+ * MIT License
+ *  github.com/nw4m/multicast
+ */

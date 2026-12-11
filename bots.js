@@ -1,3 +1,9 @@
+/**
+ * Copyright (c) 2026 wisky
+ * Code by nw4m 
+ * MIT License
+ *  github.com/nw4m/multicast
+ */
 const {
   Client,
   GatewayIntentBits,
@@ -63,3 +69,9 @@ function startAllSubClients(t) {
 }
 
 module.exports = { subClients, bannedBots, createSubClient, startAllSubClients };
+/**
+ * Copyright (c) 2026 wisky
+ * Code by nw4m 
+ * MIT License
+ *  github.com/nw4m/multicast
+ */

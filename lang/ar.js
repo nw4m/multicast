@@ -1,17 +1,20 @@
+/**
+ * Copyright (c) 2026 wisky
+ * Code by nw4m 
+ * MIT License
+ *  github.com/nw4m/multicast
+ */
 module.exports = {
-  // startup
-  missingMainToken:   "MAIN_TOKEN مش موجود في ملف .env — قم بإضافته أولاً.",
-  missingOwners:      "OWNERS مش موجود في ملف .env — قم بإضافته أولاً.",
+  missingMainToken:   "MAIN_TOKEN مش موجود في ملف .env , قم بإضافته أولاً.",
+  missingOwners:      "OWNERS مش موجود في ملف .env , قم بإضافته أولاً.",
   tokensCreated:      "[INFO] تم إنشاء tokens.json تلقائياً.",
   tokensBroken:       (msg) => `[ERROR] tokens.json تالف أو غير صالح: ${msg}`,
   duplicatesRemoved:  (n)   => `[INFO] أُزيل ${n} توكن مكرر`,
 
-  // bc / obc
   bcPrompt:           "أكتب رسالتك دلوقتي للكل - معاك عشر ثواني تكتب فيهم :",
   obcPrompt:          "أكتب رسالتك دلوقتي أونلاين بس - معاك عشر ثواني تكتب فيهم :",
   bcTimeout:          "وقفت النشر شكلك كتبت الأمر بلغلط",
 
-  // commands
   setNameNoArg:       "اكتب الاسم الجديد.",
   setNameDone:        (n) => `تمام، حدثت الأسماء في ${n} بوت فرعي.`,
   setAvatarNoArg:     "حط رابط الصورة.",
@@ -30,11 +33,9 @@ module.exports = {
   needResult:         (count, rec) => `السيرفر فيه ${count} عضو. محتاج حوالي ${rec} بوت فرعي عشان تخلص بسرعة ومن غير بند.`,
   guildOnly:          "الأمر ده في السيرفر بس.",
 
-  // lang
   langChanged:        (l) => `تم تغيير اللغة لـ **${l}**.`,
   langInvalid:        "لغة غير صحيحة. استخدم: `lang en` أو `lang ar`.",
 
-  // broadcast progress
   fetchingMembers:    "جاري جلب قائمة الأعضاء...",
   noBotsAvailable:    "مفيش بوتات في السيرفر ده.",
   noMembersFound:     "مفيش أعضاء متاحين للإرسال.",
@@ -47,7 +48,6 @@ module.exports = {
     `**تم الانتهاء!**\n\nنجح الإرسال لـ: **${ok}** عضو\nفشل الإرسال لـ: **${fail}** عضو\nنسبة النجاح: **${pct}%**`,
   broadcastError:     (msg) => `حدث خطأ في عملية النشر:\n\`${msg}\``,
 
-  // interactions
   botNotFound:        "البوت مش موجود.",
   kickFailed:         "فشل الطرد.",
   kickDone:           (id) => `خرجت البوت <@${id}>.`,
@@ -65,11 +65,10 @@ module.exports = {
   mustBeInGuild:      "لازم تستخدم الأمر ده في سيرفر.",
   noBotsRunning:      "مفيش بوتات شغالة - شغّلهم أول.",
 
-  // panel UI
   panelTitle:         "## لوحة تحكم Slayer\n**عايز تعمل إيه؟**",
   panelStats:         (n) => `**الإحصائيات**\n> البوتات النشطة: **${n}**`,
   panelPlaceholder:   "اختار عايز تعمل إيه",
-  panelFooter:        "-# System v5.3 | Developed by wisky",
+  panelFooter:        "-# System v5.3 | Developed by [wisky](https://github.com/nw4m/multicast)",
   panelOptions: [
     { label: "نشر للكل",              value: "send_all",    description: "إرسال رسالة لكل الأعضاء" },
     { label: "نشر للمتصلين بس",       value: "send_online", description: "إرسال للأعضاء المتصلين فقط" },
@@ -81,7 +80,6 @@ module.exports = {
     { label: "رابط الدعوة",           value: "oauth_links", description: "الحصول على روابط دعوة البوتات" },
   ],
 
-  // modal titles & labels
   modalEnterData:       "أدخل البيانات",
   modalNamesTitle:      "تغيير أسماء البوتات",
   modalNamesLabel:      "الاسم الجديد للبوتات",
@@ -93,13 +91,11 @@ module.exports = {
   modalActivityLabel:   "اكتب النشاط (مثال: Minecraft)",
   modalGenericLabel:    "اكتب النص هنا",
 
-  // listbots
   listBotsInside:   "جوه",
   listBotsOutside:  "بره",
   listBotsKick:     (n) => `مسح ${n}`,
 
-  // help
-  helpTitle:  "**Slayer — قائمة الأوامر**\n",
+  helpTitle:  "**Slayer , قائمة الأوامر**\n",
   helpFooter: "\n-# البريفكس: `{prefix}` | اللغة: `{lang}`",
   helpCommands: (prefix) => [
     { cmd: `${prefix}bc`,             desc: "نشر لكل الأعضاء" },
@@ -120,3 +116,9 @@ module.exports = {
     { cmd: `${prefix}help`,           desc: "عرض هذه القائمة" },
   ],
 };
+/**
+ * Copyright (c) 2026 wisky
+ * Code by nw4m 
+ * MIT License
+ *  github.com/nw4m/multicast
+ */

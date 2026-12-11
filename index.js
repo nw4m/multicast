@@ -1,4 +1,10 @@
-require("dotenv").config();
+/**
+ * Copyright (c) 2026 wisky
+ * Code by nw4m 
+ * MIT License
+ *  github.com/nw4m/multicast
+ */
+require("dotenv").config({ override: true });
 
 const fs   = require("fs");
 const path = require("path");
@@ -26,8 +32,17 @@ const owners    = (process.env.OWNERS || "").split(",").map(s => s.trim()).filte
 const sendDelay = parseInt(process.env.SEND_DELAY ?? "3000", 10);
 const PREFIX    = process.env.PREFIX || "5";
 
-let currentLang = (process.env.LANG || "en").toLowerCase();
-if (currentLang !== "ar" && currentLang !== "en") currentLang = "en";
+let currentLang = (() => {
+  const envFile = path.join(__dirname, ".env");
+  if (fs.existsSync(envFile)) {
+    const match = fs.readFileSync(envFile, "utf8").match(/^LANG=(.+)$/m);
+    if (match) {
+      const l = match[1].trim().toLowerCase();
+      if (l === "ar" || l === "en") return l;
+    }
+  }
+  return (process.env.LANG || "en").toLowerCase() === "ar" ? "ar" : "en";
+})();
 
 function t() {
   return require(`./lang/${currentLang}`);
@@ -65,7 +80,6 @@ function isOwner(userId) {
   return owners.includes(userId);
 }
 
-// ── load commands ──
 const commands = new Map();
 const commandsPath = path.join(__dirname, "commands");
 for (const file of fs.readdirSync(commandsPath).filter(f => f.endsWith(".js"))) {
@@ -74,7 +88,6 @@ for (const file of fs.readdirSync(commandsPath).filter(f => f.endsWith(".js"))) 
   if (cmd.aliases) cmd.aliases.forEach(a => commands.set(a, cmd));
 }
 
-// ── main client ──
 const mainClient = new Client({
   intents: [
     GatewayIntentBits.Guilds,
@@ -344,3 +357,9 @@ mainClient.on("interactionCreate", async (interaction) => {
 });
 
 mainClient.login(mainToken).catch(() => process.exit(1));
+/**
+ * Copyright (c) 2026 wisky
+ * Code by nw4m 
+ * MIT License
+ *  github.com/nw4m/multicast
+ */
